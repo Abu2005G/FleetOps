@@ -8,3 +8,5 @@ bronze/
 silver/
 gold/
 logs/
+.vercel
+.env*
