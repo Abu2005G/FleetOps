@@ -1,0 +1,8 @@
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+RUN mkdir -p data bronze silver gold logs
+EXPOSE 8000
+CMD ["sh", "-c", "ls data/*.csv >/dev/null 2>&1 || python scripts/generate_data.py; python -m pipeline.runner; uvicorn backend.main:app --host 0.0.0.0 --port 8000"]

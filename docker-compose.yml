@@ -1,0 +1,37 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "8000:8000"
+    volumes:
+      - fleetops-data:/app/data
+      - fleetops-bronze:/app/bronze
+      - fleetops-silver:/app/silver
+      - fleetops-gold:/app/gold
+      - fleetops-logs:/app/logs
+      - fleetops-db:/app/db
+    environment:
+      - FLEETOPS_DB=/app/db/fleetops.db
+    restart: unless-stopped
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+    ports:
+      - "8501:8501"
+    environment:
+      - API_URL=http://api:8000
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  fleetops-data:
+  fleetops-bronze:
+  fleetops-silver:
+  fleetops-gold:
+  fleetops-logs:
+  fleetops-db:
