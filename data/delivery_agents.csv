@@ -1,0 +1,16 @@
+agent_id,name,base_city,vehicle_type,active
+A001,Rahul Sharma,Delhi,Bike,true
+A002,Farhan Mehta,Delhi,Bike,true
+A003,Vikram Reddy,Jaipur,Van,true
+A004,Rohan Nair,Bangalore,Van,true
+A005,Rahul Reddy,Delhi,Van,true
+A006,Tara Iyer,Mumbai,Truck,true
+A007,Tara Sharma,Delhi,Bike,true
+A008,Isha Nair,Ahmedabad,Van,true
+A009,Vikram Nair,Mumbai,Bike,true
+A010,Farhan Sharma,Kolkata,Van,true
+A011,Rahul Das,Kolkata,Truck,true
+A012,Tara Gupta,Bangalore,Bike,true
+A013,Sara Reddy,Mumbai,Truck,true
+A014,Tara Sharma,Pune,Bike,true
+A015,Diya Patel,Ahmedabad,Truck,true
