@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FleetOps — Logistics & Delivery Intelligence</title>
+<meta name="description" content="FleetOps turns messy delivery CSVs into a validated database, analytics, rule-based risk scores, a REST API and an interactive dashboard." />
+<style>
+  :root {
+    color-scheme: light;
+    --surface-1: #ffffff;
+    --surface-2: #f9f9f9;
+    --text-primary: #191919;
+    --text-secondary: #666666;
+    --border: #e7e7e7;
+    --blue: #257de0;
+    --blue-dark: #1757ac;
+    --orange: #f47230;
+    --aqua: #00b894;
+    --good: #0aac23;
+    --warning: #fbb315;
+    --critical: #dc3c3d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --surface-1: #191919;
+      --surface-2: #0b0b0b;
+      --text-primary: #efefef;
+      --text-secondary: #9c9c9c;
+      --border: #303030;
+      --blue: #338ced;
+      --blue-dark: #1b64be;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--surface-2);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header {
+    padding: 64px 0 48px;
+    text-align: center;
+  }
+  .logo { font-size: 40px; line-height: 1; margin-bottom: 14px; }
+  h1 {
+    font-size: clamp(28px, 5vw, 44px);
+    margin: 0 0 14px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .sub {
+    color: var(--text-secondary);
+    font-size: 18px;
+    max-width: 640px;
+    margin: 0 auto 32px;
+    line-height: 1.5;
+  }
+  .cta-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 26px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: transform .08s ease, opacity .15s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--blue); color: #fff; }
+  .btn-primary:hover { background: var(--blue-dark); }
+  .btn-secondary { background: var(--surface-1); color: var(--text-primary); border-color: var(--border); }
+  .btn-secondary:hover { opacity: 0.8; }
+  .note {
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .note a { color: var(--text-secondary); }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 10px;
+  }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--good);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--good) 20%, transparent);
+  }
+  main { padding-bottom: 72px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  .card {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+  }
+  .card .icon { font-size: 22px; margin-bottom: 10px; display: block; }
+  .card h3 { margin: 0 0 6px; font-size: 16px; }
+  .card p { margin: 0; color: var(--text-secondary); font-size: 14px; line-height: 1.5; }
+  .stack {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    justify-content: space-between;
+  }
+  .stack-col h4 {
+    margin: 0 0 10px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+  }
+  .stack-col ul { margin: 0; padding: 0; list-style: none; }
+  .stack-col li {
+    font-size: 14px;
+    padding: 3px 0;
+    color: var(--text-primary);
+  }
+  footer {
+    text-align: center;
+    padding: 28px 0 48px;
+    color: var(--text-secondary);
+    font-size: 13px;
+  }
+  footer a { color: var(--text-secondary); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">🚚</div>
+      <h1>FleetOps</h1>
+      <p class="sub">Logistics &amp; delivery intelligence: a validated database, analytics,
+        rule-based risk scoring, a REST API and a live dashboard — built from raw,
+        messy delivery CSVs.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="http://35.254.201.99/" target="_blank" rel="noopener">
+          Open the dashboard →
+        </a>
+        <a class="btn btn-secondary" href="http://35.254.201.99:8000/docs" target="_blank" rel="noopener">
+          API docs
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/Abu2005G/FleetOps" target="_blank" rel="noopener">
+          View source
+        </a>
+      </div>
+      <div class="status-pill"><span class="dot"></span> Live on Google Cloud</div>
+      <p class="note">The dashboard link opens over plain HTTP (not HTTPS) — your browser may
+        show a "not secure" notice. That's expected for this demo deployment.</p>
+    </header>
+
+    <main>
+      <div class="grid">
+        <div class="card">
+          <span class="icon">📊</span>
+          <h3>Overview &amp; analytics</h3>
+          <p>Delivery success rate, delayed shipments, agent rankings, city performance and the
+            most-used routes, all filterable by date, city, agent and status.</p>
+        </div>
+        <div class="card">
+          <span class="icon">⚠️</span>
+          <h3>Rule-based risk scoring</h3>
+          <p>Open shipments scored 0–100 from five weighted conditions — no ML — and classified
+            Low / Medium / High, with a dedicated high-risk monitor.</p>
+        </div>
+        <div class="card">
+          <span class="icon">🔁</span>
+          <h3>Idempotent data pipeline</h3>
+          <p>Bronze → silver → gold. Every dropped row is kept with a reason code; re-running
+            the pipeline never duplicates data.</p>
+        </div>
+        <div class="card">
+          <span class="icon">🔌</span>
+          <h3>REST API</h3>
+          <p>Full CRUD on shipments, enforced status transitions, and analytics endpoints —
+            documented and testable at <code>/docs</code>.</p>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="stack-col">
+          <h4>Backend</h4>
+          <ul><li>FastAPI</li><li>SQLite</li><li>Pandas</li></ul>
+        </div>
+        <div class="stack-col">
+          <h4>Frontend</h4>
+          <ul><li>Streamlit</li><li>Plotly</li></ul>
+        </div>
+        <div class="stack-col">
+          <h4>Testing</h4>
+          <ul><li>123 pytest tests</li><li>Live 50k-row stress test</li></ul>
+        </div>
+        <div class="stack-col">
+          <h4>Deployed on</h4>
+          <ul><li>Google Compute Engine</li><li>Docker Compose</li></ul>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      FleetOps · <a href="https://github.com/Abu2005G/FleetOps" target="_blank" rel="noopener">github.com/Abu2005G/FleetOps</a>
+    </footer>
+  </div>
+</body>
+</html>
