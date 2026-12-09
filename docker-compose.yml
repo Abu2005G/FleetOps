@@ -21,7 +21,7 @@ services:
       context: .
       dockerfile: Dockerfile.dashboard
     ports:
-      - "8501:8501"
+      - "80:8501"
     environment:
       - API_URL=http://api:8000
     depends_on:
